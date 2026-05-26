@@ -1,0 +1,8 @@
+{
+  "name": "Prediksi Sidang Sengketa Tanah PN Salatiga",
+  "description": "Aplikasi interaktif simulasi pertanyaan majelis hakim Pengadilan Negeri Salatiga kepada para tergugat dalam sengketa tanah tahun 1974 tanpa AJB.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

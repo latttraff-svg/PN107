@@ -1,0 +1,76 @@
+{
+  "entities": {
+    "UserState": {
+      "title": "User State",
+      "description": "Persistent simulation state tracking user inputs, submissions, and active sandbox choices.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "The Firebase Authentication UID of the user."
+        },
+        "userAnswers": {
+          "type": "object",
+          "description": "Map of fully typed or drafted answers where keys are of format {defendantId}_{questionId}."
+        },
+        "submittedAnswers": {
+          "type": "object",
+          "description": "Map of submission status for each question where keys are of format {defendantId}_{questionId}."
+        },
+        "sandboxOptions": {
+          "type": "object",
+          "description": "Record of true/false toggles for active supplementary courtroom evidence."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the last state sync."
+        }
+      },
+      "required": ["userId", "userAnswers", "submittedAnswers", "sandboxOptions", "updatedAt"]
+    },
+    "VerdictHistory": {
+      "title": "Verdict History",
+      "description": "Saved official verdict records showing historical simulation scores and decision statistics.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "The UID of the user who completed the trial."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Human-readable name of the user for the community leaderboard/history."
+        },
+        "score": {
+          "type": "integer",
+          "description": "Total final percentage score achieved (0-100)."
+        },
+        "verdictKey": {
+          "type": "string",
+          "description": "Resolved verdict scale key: strong, medium, or weak."
+        },
+        "verdictTitle": {
+          "type": "string",
+          "description": "The descriptive text title of the court's verdict."
+        },
+        "submittedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the verdict was cataloged."
+        }
+      },
+      "required": ["userId", "displayName", "score", "verdictKey", "verdictTitle", "submittedAt"]
+    }
+  },
+  "firestore": {
+    "/user_states/{userId}": {
+      "schema": "UserState",
+      "description": "Provides secure, single-document state retrieval for ongoing interactive trial sessions."
+    },
+    "/verdicts/{verdictId}": {
+      "schema": "VerdictHistory",
+      "description": "Stores completed courtroom results used to build crowd-sourced case statistics."
+    }
+  }
+}
